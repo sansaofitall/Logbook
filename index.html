@@ -8,6 +8,9 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #f4f6f8; color: #1f2937; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
     .box { background: #ffffff; max-width: 380px; width: 100%; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .lang { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 16px; }
+    .lang button { background: #e5e7eb; border: none; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; color: #4b5563; cursor: pointer; }
+    .lang button.active { background: #1f2937; color: #ffffff; }
     .btn { display: block; width: 100%; background: #10b981; color: #ffffff; text-align: center; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px; border-radius: 8px; margin-bottom: 20px; }
     .btn:hover { background: #059669; }
     .steps { font-size: 14px; color: #4b5563; }
@@ -18,12 +21,17 @@
 <body>
 
   <div class="box">
+    <div class="lang">
+      <button id="btn-pt" class="active" onclick="setLang('pt')">PT</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+
     <!-- COLE O LINK DIRETO DO SEU APK ABAIXO -->
-    <a href="https://github.com/sansaofitall/Logbook/blob/main/Grow%20Logbook.apk" class="btn">⬇️ Baixar APK (5 MB)</a>
+    <a id="dl-btn" href="https://github.com/sansaofitall/Logbook/blob/main/Grow%20Logbook.apk" class="btn">⬇️ Baixar APK (5 MB)</a>
 
     <div class="steps">
-      <strong>Como instalar:</strong>
-      <ol>
+      <strong id="steps-title">Como instalar:</strong>
+      <ol id="steps-list">
         <li>Toque no botão acima para baixar.</li>
         <li>Abra o arquivo na barra de notificações ou na pasta <em>Downloads</em>.</li>
         <li>Se pedir permissão, ative <em>"Permitir desta fonte"</em>.</li>
@@ -31,6 +39,41 @@
       </ol>
     </div>
   </div>
+
+  <script>
+    const texts = {
+      pt: {
+        btn: "⬇️ Baixar APK (5 MB)",
+        title: "Como instalar:",
+        steps: [
+          "Toque no botão acima para baixar.",
+          "Abra o arquivo na barra de notificações ou na pasta <em>Downloads</em>.",
+          "Se pedir permissão, ative <em>\"Permitir desta fonte\"</em>.",
+          "Toque em <strong>Instalar</strong>."
+        ]
+      },
+      en: {
+        btn: "⬇️ Download APK (5 MB)",
+        title: "How to install:",
+        steps: [
+          "Tap the button above to download.",
+          "Open the file from notifications or your <em>Downloads</em> folder.",
+          "If prompted, enable <em>\"Allow from this source\"</em>.",
+          "Tap <strong>Install</strong>."
+        ]
+      }
+    };
+
+    function setLang(lang) {
+      document.getElementById("dl-btn").textContent = texts[lang].btn;
+      document.getElementById("steps-title").textContent = texts[lang].title;
+      document.getElementById("steps-list").innerHTML = texts[lang].steps.map(s => <li>${s}</li>).join("");
+      document.getElementById("btn-pt").classList.toggle("active", lang === "pt");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+    }
+
+    if (navigator.language.startsWith("en")) setLang("en");
+  </script>
 
 </body>
 </html>
